@@ -390,15 +390,12 @@ begin
           p := i;
 
       ':':
-        if MidStr(inputEStr, i + 1, 1) = '`' then
-          p := i
-        else
-          Break;
+        p := i;
 
       '`':
         if i - 1 >= 1 then
         begin
-          if (MidStr(inputEStr, i - 1, 1) = '.') or (MidStr(inputEStr, i - 1, 1) = ':') then
+          if MidStr(inputEStr, i - 1, 1) = '.' then
             p := i
           else
             Break;
@@ -434,20 +431,12 @@ begin
           q := i;
 
       '`':
-        if (MidStr(reverse_inputEStr, i + 1, 1) = ':') or (MidStr(reverse_inputEStr, i + 1, 1) = '.') then
+        if MidStr(reverse_inputEStr, i + 1, 1) = '.' then
           q := i
         else
           Break;
       ':':
-        if i - 1 >= 1 then
-        begin
-          if MidStr(reverse_inputEStr, i - 1, 1) = '`' then
-            q := i
-          else
-            Break;
-        end
-        else
-          Break;
+        q := i;
       else
         Break;
     end;
@@ -946,9 +935,9 @@ begin
         Dot();
       ':':
         if NextT <> '`' then
-          AddRs(b_Bisharga)
+          AddRs(':')
         else
-          AddRsEx(':', 2);
+          AddRsEx(b_Bisharga, 2);
 
       '^':
         if NextT <> '`' then
